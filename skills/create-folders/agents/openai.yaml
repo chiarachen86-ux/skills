@@ -1,0 +1,4 @@
+interface:
+  display_name: "新建文件夹"
+  short_description: "按图片文件名或文档清单批量新建文件夹"
+  default_prompt: "新建文件夹：按我给出的图片目录或文档清单建立子文件夹。"
