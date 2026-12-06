@@ -1,0 +1,4 @@
+interface:
+  display_name: "通用人像精修"
+  short_description: "先做AI照片诊断，再按需进行保身份修容、影调调整、Photoshop精修或AI重绘"
+  default_prompt: "使用 $portrait-retouch。请先显示修图导航，并建议我先进行独立的 AI 照片诊断；确认调整点后，再让我选择保守修图、Photoshop 可编辑精修、AI 重绘或混合流程。"
