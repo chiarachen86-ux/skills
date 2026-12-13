@@ -8,19 +8,44 @@ from pathlib import PurePath
 def natural(name):
     return [int(t) if t.isdecimal() else t.casefold() for t in re.split(r'(\d+)', name)]
 
-CATEGORIES = ('原图', '场景图', '花语图', '植物选择图', '尺寸图', '字体选择图', '品种选择图')
+CATEGORIES = ('原图', '首图', '场景图', '人物场景图', '礼品图', '尺寸图',
+              '产品细节图', '产品前后对比图', '前后展示图', '产品特点图',
+              '品种选择图', '风格选择图', '花语图', '字体选择图', '如何定制图', '植物选择图')
 ALIASES = {name: name for name in CATEGORIES}
 ALIASES.update({'选植物择图': '植物选择图', '字体选择': '字体选择图',
                 '植物选择': '植物选择图', '品种选择': '品种选择图',
-                '产品场景图': '场景图', '人物场景图': '场景图', '人宠场景图': '场景图',
+                '产品场景图': '场景图', '人宠场景图': '人物场景图',
+                '照片风格选择图': '风格选择图', '风格选择': '风格选择图',
+                '礼品盒图': '礼品图', '礼物图': '礼品图',
+                '细节图': '产品细节图', '前后对比图': '产品前后对比图',
+                '特点图': '产品特点图', '定制说明图': '如何定制图',
                 'chooseyourplant': '植物选择图', 'chooseplant': '植物选择图',
                 'plantmeanings': '花语图', 'languageofflowers': '花语图',
-                'sizechart': '尺寸图', 'fontoptions': '字体选择图'})
+                'sizechart': '尺寸图', 'fontoptions': '字体选择图',
+                'original': '原图', 'originalimage': '原图',
+                'mainimage': '首图', 'heroimage': '首图',
+                'scene': '场景图', 'lifestyle': '场景图',
+                'peoplescene': '人物场景图', 'personscene': '人物场景图',
+                'giftimage': '礼品图', 'productdetails': '产品细节图',
+                'beforeafter': '产品前后对比图', 'frontback': '前后展示图',
+                'productfeatures': '产品特点图', 'breedoptions': '品种选择图',
+                'styleoptions': '风格选择图', 'photostyleoptions': '风格选择图',
+                'howtocustomize': '如何定制图', 'howtopersonalize': '如何定制图'})
 
 def classify(name):
-    stem = re.sub(r'[\s_-]+', '', PurePath(name).stem.casefold())
+    stem = re.sub(r'[\s_\-–—]+', '', PurePath(name).stem.casefold())
     stem = re.sub(r'(?:\d+|\(\d+\)|（\d+）)$', '', stem)
-    return ALIASES.get(stem)
+    # Exact labels also cover English aliases after separator normalization.
+    if stem in ALIASES:
+        return ALIASES[stem]
+    # Product prefixes are common. Prefer specific Chinese labels over labels
+    # contained within them, but leave files with conflicting labels unclassified.
+    hits = [(label, kind) for label, kind in ALIASES.items()
+            if re.search(r'[\u4e00-\u9fff]', label) and label in stem]
+    specific = [(label, kind) for label, kind in hits
+                if not any(label != other and label in other for other, _ in hits)]
+    kinds = {kind for _, kind in specific}
+    return next(iter(kinds)) if len(kinds) == 1 else None
 
 def summarize(names):
     counts = Counter(names)

@@ -1,20 +1,7 @@
-interface
-  displayname 
-  shortdescription 
-  defaultprompt  analyze-listing-requirements ；0，。 GitHub  create-folders 。
-  iconsmall assets/icon.svg
-  iconlarge assets/icon.svg
-policy
-  products
-    - chatgpt
-    - codex
-    - api
-    - atlas
-  allowimplicitinvocation true
 interface:
   display_name: 需求分析
-  short_description: 根据本次需求文档按文件夹提取各类图片需求计划
-  default_prompt: 请用 $analyze-listing-requirements 完整读取我提供的需求文档，按文件夹输出各类图片需求计划；只采用文档明确张数，未注明填0并说明，不盘点已有图片。命名和建夹调用用户 GitHub 默认分支最新 create-folders 技能。
+  short_description: 分开分析文件夹名称与图片需求，支持文档计划和文件夹图片统计
+  default_prompt: 请用 $analyze-listing-requirements 分别处理本次文件夹需求和图片需求。文件夹文档分析数量与名称；图片文档提取制作清单，图片文件夹链接只统计真实图片数量。命名读取用户 GitHub 最新 create-folders，完成后附 etsy-demand JSON 结果用于工作台同步。
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
